@@ -7,45 +7,60 @@
   <meta name="theme-color" content="#ededed">
   <title>Motion Society — Move Together</title>
 
+  <!-- Fonts: Barlow Condensed (headings), Inter (body text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+
+  <!-- =====================================================
+       ANNOUNCEMENT BAR & HEADER
+       ===================================================== -->
   <div class="announcement">✦ SHOW UP · MOVE TOGETHER · FIND YOUR PEOPLE ✦</div>
 
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Motion Society home">
-      <img class="partner-logo" src="images/W-LOGO M.png" alt="Partner logo">
+      <img class="partner-logo" src="images/W-LOGO%20M.png" alt="Partner logo">
       <img class="brand-logo" src="images/motion-society-logo.png" alt="Motion Society">
     </a>
 
+    <!-- Desktop menu. When you change a link here, change the mobile menu too. -->
     <nav class="desktop-nav" aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#journey">Our Journey</a>
-      <a href="#sessions">Running Sessions</a>
+      <a href="#race-events">Race Events</a>
+      <a href="#sessions">How to Join</a>
       <a href="#social">Social Reach</a>
       <a href="#collab">Past Collaborations</a>
     </nav>
 
     <a class="nav-cta" href="#connect">CONNECT WITH US <span>↗</span></a>
 
+    <!-- Mobile menu (850px and below), opened and closed by script.js -->
     <button class="menu-toggle" type="button" aria-label="Open navigation"
             aria-expanded="false" aria-controls="mobile-nav">☰</button>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#about">About</a>
+      <a href="#journey">Our Journey</a>
+      <a href="#race-events">Race Events</a>
+      <a href="#sessions">How to Join</a>
+      <a href="#social">Social Reach</a>
+      <a href="#collab">Past Collaborations</a>
+      <a href="#connect">Connect ↗</a>
+    </nav>
   </header>
 
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
-    <a href="#about">About</a>
-    <a href="#journey">Our Journey</a>
-    <a href="#sessions">Running Sessions</a>
-    <a href="#social">Social Reach</a>
-    <a href="#collab">Past Collaborations</a>
-    <a href="#connect">Connect ↗</a>
-  </nav>
-
   <main>
+
+    <!-- =====================================================
+         HERO
+         The background photo is set in styles.css (.hero-image)
+         ===================================================== -->
     <section class="hero" id="home">
       <div class="hero-image" role="img" aria-label="Motion Society runners moving together"></div>
       <div class="hero-overlay"></div>
@@ -55,25 +70,20 @@
         <p class="hero-copy">An inclusive running community built around health, personal growth, and connection. Every pace. Every background. Every starting point.</p>
         <a class="button button-light" href="#about">GET TO KNOW US <span>↘</span></a>
       </div>
-      <div class="hero-bottom">
-        <span>COMMUNITY · CONSISTENCY · CONNECTION</span>
-        <a href="#about">SCROLL TO EXPLORE ↓</a>
-      </div>
     </section>
 
-    <!-- 01 / ABOUT -->
-    <section class="about section" id="about">
+    <!-- =====================================================
+         01 / ABOUT
+         ===================================================== -->
+    <section class="section" id="about">
       <div class="section-label"><span>01 / ABOUT</span><span>WHO WE ARE</span></div>
+
       <div class="about-grid">
-        <div>
-          <p class="kicker">OUR STORY</p>
-          <h2>FROM A FUN RUN<br>TO A <em>MOVEMENT.</em></h2>
-        </div>
-        <div class="about-copy">
-          <p>Launched in August 2024, Motion Society grew from a fun run collaboration into a movement built around health, personal growth, and connection — spotlighting both emerging and established names in performance and running culture.</p>
-          <p>We bring people together through running, shared experiences, training, and collaborations that make movement part of everyday life.</p>
-        </div>
+        <h2>FROM A FUN RUN<br>TO A <em>MOVEMENT.</em></h2>
+        <p class="about-copy">Launched in August 2024, Motion Society grew from a fun run collaboration into a running community that spotlights both emerging and established names in performance and running culture.</p>
       </div>
+
+      <!-- Vision & mission -->
       <div class="belief-grid">
         <article>
           <span>OUR VISION</span>
@@ -86,13 +96,18 @@
       </div>
     </section>
 
-    <!-- 02 / OUR JOURNEY -->
+    <!-- =====================================================
+         02 / OUR JOURNEY
+         ===================================================== -->
     <section class="journey section" id="journey">
       <div class="section-label"><span>02 / OUR JOURNEY</span><span>RUN WITH US · 2024—2026</span></div>
+
       <div class="section-heading">
         <h2>OUR DAYS.<br><em>OUR STORIES.</em></h2>
-        <p>A collection of moments that capture our runs, events, and experiences — celebrating the people, places, and memories that make Motion Society what it is.</p>
+        <p>Moments from our runs and events, and the people, places, and memories that make Motion Society what it is.</p>
       </div>
+
+      <!-- The first photo (gallery-feature) is the large one -->
       <div class="journey-gallery">
         <figure class="gallery-feature">
           <img src="images/community-gathering.jpg" alt="Motion Society community gathering" loading="lazy">
@@ -109,79 +124,182 @@
       </div>
     </section>
 
-    <!-- 03 / RUNNING SESSIONS -->
-    <section class="sessions section" id="sessions">
-      <div class="section-label"><span>03 / RUNNING SESSIONS</span><span>RUN WITH US</span></div>
+    <!-- =====================================================
+         03 / RACE EVENTS
+         To add an event:
+         1. Add a button below with a new data-event value.
+         2. Add the same key to galleryData in script.js
+            (title, date, and photo paths).
+         ===================================================== -->
+    <section class="race-events section" id="race-events">
+      <div class="section-label"><span>03 / RACE EVENTS</span><span>SHOWING UP · GOING FURTHER</span></div>
+
       <div class="section-heading">
-        <h2>MAKE RUNNING<br><em>A ROUTINE.</em></h2>
-        <p>New to the crew? No pressure. Come as you are, find your pace, and enjoy the miles together.</p>
+        <h2>THE STARTING LINE.<br><em>THE MILES WE'VE MADE.</em></h2>
       </div>
-      <article class="session-card">
-        <div class="session-date"><span class="date-big">TUE</span><span class="date-small">WEEKLY · EVENING</span></div>
-        <div class="session-info">
-          <span class="tag">COMMUNITY RUN</span>
-          <h3>Tuesday Night Run</h3>
-          <p>Easy miles, good conversations, and a chance to make movement part of your week.</p>
-          <div class="session-meta">
-            <span>↗ Schedule: Every Tuesday</span>
-            <span>↗ Meeting point: Check Instagram</span>
-            <span>↗ All levels welcome</span>
+
+      <div class="race-event-layout">
+        <div class="race-event-list">
+          <!-- 2026 -->
+          <div class="race-year-group">
+            <h3 class="race-year">2026</h3>
+            <div class="race-year-items">
+              <button class="race-event-link" type="button" data-event="jrf-2026">Jakarta Running Festival (JRF)</button>
+              <button class="race-event-link" type="button" data-event="btr-ultra">Bali Trail Running (BTR) Ultra</button>
+              <button class="race-event-link" type="button" data-event="womens-10k">Women's 10K</button>
+              <button class="race-event-link" type="button" data-event="ctc-trail">Coast to Coast (CTC) Night Trail Ultra X</button>
+            </div>
+          </div>
+          <!-- 2025 -->
+          <div class="race-year-group">
+            <h3 class="race-year">2025</h3>
+            <div class="race-year-items">
+              <button class="race-event-link" type="button" data-event="siksorogo">Siksorogo Lawu Ultra</button>
+              <button class="race-event-link" type="button" data-event="bts100">Bromo Tengger Semeru (BTS100) Ultra</button>
+              <button class="race-event-link" type="button" data-event="utmb-toba">Trail of the Kings – Lake Toba by UTMB</button>
+            </div>
           </div>
         </div>
-        <a class="session-arrow" href="https://www.instagram.com/motion__society/" target="_blank" rel="noopener noreferrer" aria-label="Check session details on Instagram">↗</a>
-      </article>
-      <p class="note">Meeting point, pace, and any schedule changes are announced through Motion Society’s Instagram. Please check the latest update before attending.</p>
+
+        <p class="race-event-intro">Race-day moments from the events our members have taken part in, from city races to trail ultras.</p>
+      </div>
+
+      <!-- Photo gallery pop-up. Title, date, and photos are filled in by script.js. -->
+      <div class="race-gallery-modal" id="race-gallery" aria-hidden="true">
+        <div class="race-gallery-backdrop" data-close-gallery></div>
+        <div class="race-gallery-dialog" role="dialog" aria-modal="true" aria-labelledby="race-gallery-title">
+          <button class="race-gallery-close" type="button" aria-label="Close gallery" data-close-gallery>×</button>
+          <div class="race-gallery-main">
+            <img id="race-gallery-main-image" src="" alt="">
+          </div>
+          <div class="race-gallery-side">
+            <div>
+              <h3 id="race-gallery-title">Event name</h3>
+              <p id="race-gallery-meta"></p>
+            </div>
+            <div class="race-gallery-thumbnails" id="race-gallery-thumbnails"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-
-    <!-- FIRST RUN / HOW TO JOIN (placed directly below Running Sessions) -->
-    <section class="join section" id="join">
+    <!-- =====================================================
+         04 / HOW TO JOIN
+         Helps first-time visitors know who to approach and
+         what to expect when they arrive at a Tuesday Night Run.
+         ===================================================== -->
+    <section class="sessions section" id="sessions">
       <div class="section-label">
-        <span>03A / YOUR FIRST RUN</span>
-        <span>EVERYONE STARTS SOMEWHERE</span>
+        <span>04 / HOW TO JOIN</span>
+        <span>YOUR FIRST RUN STARTS HERE</span>
       </div>
 
-      <h2>YOUR FIRST RUN<br>SHOULDN’T FEEL<br>COMPLICATED.</h2>
-
-      <div class="join-steps">
-        <article class="join-step">
-          <span>01</span>
-          <h3>Find a session</h3>
-          <p>Check our upcoming run and choose a session that fits your schedule.</p>
-        </article>
-        <article class="join-step">
-          <span>02</span>
-          <h3>Reach out</h3>
-          <p>Send us a message if you have questions or want to confirm details.</p>
-        </article>
-        <article class="join-step">
-          <span>03</span>
-          <h3>Show up &amp; move</h3>
-          <p>Meet the crew, find your pace, and enjoy the run. You don’t need to know everyone already.</p>
-        </article>
+      <!-- Intro: reassure new runners that no experience is required -->
+      <div class="howto-heading">
+        <h2>START WITH<br><em>ONE RUN.</em></h2>
+        <p>
+          New to running or new to the crew? You don't have to figure
+          everything out on your own. We'll help you feel at home
+          from your very first run.
+        </p>
       </div>
 
-      <a class="button button-dark" href="https://www.instagram.com/motion__society/"
-         target="_blank" rel="noopener noreferrer">
-        MESSAGE THE CREW <span>↗</span>
-      </a>
+      <!-- Weekly run schedule -->
+      <article class="session-card">
+        <div class="session-date">
+          <span class="date-big">TUE</span>
+          <span class="date-small">WEEKLY · EVENING</span>
+        </div>
+
+        <div class="session-info">
+          <h3>Tuesday Night Run</h3>
+          <p>Easy miles, good conversations, and a welcoming space for every level.</p>
+        </div>
+      </article>
+
+      <!-- First-timer contact: replace the image, name, and role with a real host -->
+      <div class="first-run-welcome">
+        <div class="welcome-photo">
+          <!-- Use a real photo of the person assigned to welcome new participants -->
+          <img
+            src="images/team/your-host.jpg"
+            alt="Motion Society Tuesday Night Run host"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="welcome-copy">
+          <span class="welcome-eyebrow">YOUR TUESDAY NIGHT HOST</span>
+          <h3>Karris</h3>
+          <p>
+            First time joining us? Come say hi when you arrive.
+            I'll help you find the group, introduce you to everyone,
+            and make sure you feel comfortable before the run starts.
+          </p>
+          <span class="welcome-note">LOOK FOR ME AT THE MEETING POINT</span>
+        </div>
+      </div>
+
+      <!-- Simple arrival guide: explain what a first visit looks like -->
+      <div class="first-run-steps">
+        <div class="first-run-step">
+          <span class="step-number">01</span>
+          <h4>ARRIVE</h4>
+          <p>Come to the meeting point. You don't need to bring a friend.</p>
+        </div>
+
+        <div class="first-run-step">
+          <span class="step-number">02</span>
+          <h4>SAY HELLO</h4>
+          <p>Look for your host. They'll help you meet the crew.</p>
+        </div>
+
+        <div class="first-run-step">
+          <span class="step-number">03</span>
+          <h4>RUN WITH US</h4>
+          <p>Join at your own pace. We'll take it from there.</p>
+        </div>
+      </div>
+
+      <!-- Contact and schedule information -->
+      <div class="howto-footer">
+        <p>
+          Have questions before your first run? Send us a DM.
+          Check Instagram for the latest meeting point and schedule.
+        </p>
+        <a
+          class="button button-dark"
+          href="https://www.instagram.com/motion__society/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          MESSAGE US <span>↗</span>
+        </a>
+      </div>
     </section>
 
-    <!-- 04 / SOCIAL REACH -->
+    <!-- =====================================================
+         05 / SOCIAL REACH
+         Source: Instagram Insights, last 30 days.
+         Update all the numbers together.
+         ===================================================== -->
     <section class="social section" id="social">
-      <div class="section-label"><span>04 / SOCIAL REACH</span><span>BY THE NUMBERS</span></div>
-      <div class="numbers-heading">
+      <div class="section-label"><span>05 / SOCIAL REACH</span><span>BY THE NUMBERS</span></div>
+
+      <div class="section-heading">
         <h2>OUR COMMUNITY.<br><em>OUR IMPACT.</em></h2>
         <p>Organic reach, shared miles, and a community that keeps growing beyond its own circle.</p>
       </div>
+
       <div class="stats-grid">
         <div class="stat"><strong>3.3K</strong><span>Instagram followers</span></div>
-        <div class="stat"><strong>761K+</strong><span>Total views · last 30 days</span></div>
+        <div class="stat"><strong>761K+</strong><span>Total views</span></div>
         <div class="stat"><strong>72K</strong><span>Total reach</span></div>
         <div class="stat"><strong>16K</strong><span>Interactions</span></div>
         <div class="stat"><strong>9.2K</strong><span>Profile visits</span></div>
         <div class="stat"><strong>76.7%</strong><span>Views from non-followers</span></div>
       </div>
+
       <div class="audience-note">
         <span>OUR AUDIENCE</span>
         <p>74.8% Male · 25.2% Female<br>Primary age group: 25–34 (65.3%)</p>
@@ -189,78 +307,83 @@
       </div>
     </section>
 
-    <!-- 05 / PAST COLLABORATIONS -->
+    <!-- =====================================================
+         06 / PAST COLLABORATIONS
+         One <a> per brand: Instagram link + square image
+         ===================================================== -->
     <section class="collaborations section" id="collab">
-      <div class="section-label">
-        <span>05 / PAST COLLABORATIONS</span>
-        <span>RUNNING PARTNER</span>
+      <div class="section-label"><span>06 / PAST COLLABORATIONS</span><span>BRANDS · EVENTS · COMMUNITY</span></div>
+
+      <div class="collab-heading">
+        <h2>NO LIMITS.<br><em>MORE MOTIONS.</em></h2>
+        <p>From brand collaborations and event partnerships to community activations, we connect with brands that share our passion for running and an active lifestyle.</p>
       </div>
 
-      <h2 class="collab-main-heading">NO LIMITS.<br><em>MORE MOTIONS.</em></h2>
-
-      <div class="collab-list">
-        <article class="collab-item">
-          <h3>Rexona × Motion Society</h3>
-          <figure class="collab-banner collab-banner-suvs">
-            <a href="https://www.instagram.com/p/DgMvsPdCTxp/?img_index=4"
-               target="_blank"
-               rel="noopener noreferrer">
-              <img src="images/rexona.jpg"
-                 alt="Rexona × Motion Society collaboration"
-                 loading="lazy">
-            <figcaption> A collaboration built around movement, confidence, and the spirit of pushing beyond limits.</figcaption>
-          </figure>
-        </article>
-
-        <article class="collab-item">
-          <h3>ON Cloud × Motion Society</h3>
-          <figure class="collab-banner collab-banner-asics">
-            <a href="https://www.instagram.com/p/DeS_IcHiSxt/?img_index=1"
-               target="_blank"
-               rel="noopener noreferrer">            
-              <img src="images/oncloud.jpg"
-                 alt="ON Cloud × Motion Society collaboration"
-                 loading="lazy">
-            <figcaption>Bringing together a shared passion for movement, performance, and the running community.</figcaption>
-          </figure>
-        </article>
-
-        <article class="collab-item">
-          <h3>Salomon × Motion Society</h3>
-          <figure class="collab-banner collab-banner-asics">
-            <a href="https://www.instagram.com/p/DbTE7IWCc4T/?img_index=10"
-               target="_blank"
-               rel="noopener noreferrer">               
-              <img src="images/salomon.jpg"
-                 alt="Salomon × Motion Society collaboration"
-                 loading="lazy">
-            <figcaption>Celebrating the spirit of exploration, connection, and movement through running.</figcaption>
-          </figure>
-        </article>
+      <div class="collab-grid">
+        <a class="collab-tile" href="https://www.instagram.com/p/DeO3YELCUn5/" target="_blank" rel="noopener noreferrer">
+          <img src="images/collaborations/on.png" alt="On collaboration" loading="lazy">
+        </a>
+        <a class="collab-tile" href="https://www.instagram.com/p/DegMLdDlDE8/" target="_blank" rel="noopener noreferrer">
+          <img src="images/collaborations/asics.png" alt="ASICS collaboration" loading="lazy">
+        </a>
+        <a class="collab-tile" href="https://www.instagram.com/p/DbTE7IWCc4T/" target="_blank" rel="noopener noreferrer">
+          <img src="images/collaborations/salomon.png" alt="Salomon collaboration" loading="lazy">
+        </a>
+        <a class="collab-tile" href="https://www.instagram.com/p/DWy1ObQlLSp/" target="_blank" rel="noopener noreferrer">
+          <img src="images/collaborations/norda.png" alt="Norda collaboration" loading="lazy">
+        </a>
+        <a class="collab-tile" href="https://www.instagram.com/reel/DYOjF8CCi3f/" target="_blank" rel="noopener noreferrer">
+          <img src="images/collaborations/uniqlo.png" alt="Uniqlo collaboration" loading="lazy">
+        </a>
+        <a class="collab-tile" href="https://www.instagram.com/p/DVTbwkhienr/" target="_blank" rel="noopener noreferrer">
+          <img src="images/collaborations/shokz.png" alt="Shokz collaboration" loading="lazy">
+        </a>
+        <a class="collab-tile" href="https://www.instagram.com/motion__society/p/DWEJ1J0iYxQ/" target="_blank" rel="noopener noreferrer">
+          <img src="images/collaborations/sis.png" alt="SiS collaboration" loading="lazy">
+        </a>
+        <a class="collab-tile" href="https://www.instagram.com/p/DgMvsPdCTxp/" target="_blank" rel="noopener noreferrer">
+          <img src="images/collaborations/rexona.png" alt="Rexona collaboration" loading="lazy">
+        </a>
+        <!-- img_index=15 opens this post on its 15th slide -->
+        <a class="collab-tile" href="https://www.instagram.com/p/DVQb7Tpidmt/?img_index=15" target="_blank" rel="noopener noreferrer">
+          <img src="images/collaborations/isoplus.png" alt="Isoplus collaboration" loading="lazy">
+        </a>
+        <a class="collab-tile" href="https://www.instagram.com/p/DY7C951ibsA/" target="_blank" rel="noopener noreferrer">
+          <img src="images/collaborations/onpoint.png" alt="Onpoint collaboration" loading="lazy">
+        </a>
       </div>
     </section>
 
-    <!-- CONNECT -->
+    <!-- =====================================================
+         07 / CONNECT
+         ===================================================== -->
     <section class="connect section" id="connect">
-      <div class="section-label"><span>06 / CONNECT</span><span>PARTNERSHIPS · COMMUNITY · RUNNING</span></div>
+      <div class="section-label"><span>07 / CONNECT</span><span>PARTNERSHIPS · COMMUNITY · RUNNING</span></div>
+
       <div class="connect-content">
-        <p class="kicker">YOUR NEXT STEP STARTS HERE</p>
         <h2>LET'S MAKE<br><em>MORE MOVEMENT.</em></h2>
-        <p>Interested in joining a run, partnering with Motion Society, or building something meaningful together? Get in touch.</p>
+        <p>Interested in joining a run or partnering with Motion Society? Get in touch.</p>
         <a class="button button-light" href="https://www.instagram.com/motion__society/" target="_blank" rel="noopener noreferrer">FOLLOW / MESSAGE US <span>↗</span></a>
       </div>
+
+      <!-- Decorative logo in the background -->
       <div class="connect-mark" aria-hidden="true">
         <img src="images/motion-society-logo.png" alt="">
       </div>
     </section>
+
   </main>
 
+  <!-- =====================================================
+       FOOTER
+       ===================================================== -->
   <footer class="footer">
     <div class="footer-bottom">
       <span>© 2026 MOTION SOCIETY</span>
-      <span>RUNNING · COMMUNITY · CONNECTION</span>
+      <span>COMMUNITY · CONSISTENCY · CONNECTION</span>
       <a href="#home">BACK TO TOP ↑</a>
     </div>
   </footer>
+
 </body>
 </html>

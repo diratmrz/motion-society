@@ -1,15 +1,33 @@
 /* =========================================================
-   MOTION SOCIETY — CLEAN STYLESHEET
-   Keep the images folder beside index.html.
+   MOTION SOCIETY — MAIN STYLESHEET
+
+   CONTENTS
+    1. Variables & base
+    2. Announcement bar & header
+    3. Hero
+    4. Shared: sections, headings, buttons
+    5. 01 / About
+    6. 02 / Our Journey
+    7. 03 / Race Events (list + photo gallery)
+    8. 04 / How to Join
+    9. 05 / Social Reach
+   10. 06 / Past Collaborations
+   11. 07 / Connect & footer
+   12. Responsive (all screen-size rules live here)
    ========================================================= */
 
+
+/* ---------------------------------------------------------
+   1. VARIABLES & BASE
+   Change the site's main colors and fonts here.
+   --------------------------------------------------------- */
 :root {
-  --ink: #101010;
-  --paper: #ededed;
+  --ink: #101010;                          /* main text, dark buttons */
+  --paper: #ededed;                        /* page background */
   --white: #f7f7f7;
   --muted: #777;
-  --line: rgba(16, 16, 16, .18);
-  --line-dark: rgba(255, 255, 255, .16);
+  --line: rgba(16, 16, 16, .18);           /* thin lines on light sections */
+  --line-dark: rgba(255, 255, 255, .16);   /* thin lines on dark sections */
   --display: "Barlow Condensed", sans-serif;
   --font: "Inter", sans-serif;
 }
@@ -18,7 +36,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: 100px;   /* keeps section titles clear of the sticky header */
 }
 
 body {
@@ -28,17 +46,24 @@ body {
   font-family: var(--font);
 }
 
+/* Stops page scroll while the photo gallery is open (set by script.js) */
+body.gallery-open { overflow: hidden; }
+
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; }
 
+
+/* ---------------------------------------------------------
+   2. ANNOUNCEMENT BAR & HEADER
+   --------------------------------------------------------- */
 .announcement {
   padding: 10px 16px;
   background: var(--ink);
   color: var(--white);
-  text-align: center;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .17em;
+  text-align: center;
 }
 
 .site-header {
@@ -55,10 +80,14 @@ img { max-width: 100%; }
   backdrop-filter: blur(12px);
 }
 
+/* Logos */
 .brand { display: flex; align-items: center; gap: 8px; }
-.partner-logo { display: block; width: 48px; height: auto; object-fit: contain; }
-.brand-logo { display: block; width: 100px; height: auto; object-fit: contain; }
+.partner-logo,
+.brand-logo { display: block; height: auto; object-fit: contain; }
+.partner-logo { width: 48px; }
+.brand-logo { width: 100px; }
 
+/* Desktop menu */
 .desktop-nav {
   display: flex;
   align-items: center;
@@ -66,9 +95,10 @@ img { max-width: 100%; }
   font-size: 12px;
   font-weight: 600;
 }
-
-.desktop-nav a, .footer-bottom a { transition: opacity .2s ease; }
-.desktop-nav a:hover, .footer-bottom a:hover { opacity: .55; }
+.desktop-nav a,
+.footer-bottom a { transition: opacity .2s ease; }
+.desktop-nav a:hover,
+.footer-bottom a:hover { opacity: .55; }
 
 .nav-cta {
   padding: 13px 17px;
@@ -80,8 +110,14 @@ img { max-width: 100%; }
 }
 .nav-cta span { margin-left: 10px; color: #aaa; }
 
-.menu-toggle, .mobile-nav { display: none; }
+/* Mobile menu: hidden on desktop, switched on in section 12 */
+.menu-toggle,
+.mobile-nav { display: none; }
 
+
+/* ---------------------------------------------------------
+   3. HERO
+   --------------------------------------------------------- */
 .hero {
   position: relative;
   display: flex;
@@ -92,15 +128,17 @@ img { max-width: 100%; }
   color: white;
 }
 
-.hero-image, .hero-overlay { position: absolute; inset: 0; }
+/* Background photo + dark layer that keeps the text readable */
+.hero-image,
+.hero-overlay { position: absolute; inset: 0; }
 .hero-image {
   background: url("images/running-together.jpg") center 45% / cover no-repeat;
   transform: scale(1.02);
 }
 .hero-overlay {
   background:
-    linear-gradient(90deg, rgba(0,0,0,.84), rgba(0,0,0,.48) 58%, rgba(0,0,0,.12)),
-    linear-gradient(0deg, rgba(0,0,0,.4), transparent 38%);
+    linear-gradient(90deg, rgba(0, 0, 0, .84), rgba(0, 0, 0, .48) 58%, rgba(0, 0, 0, .12)),
+    linear-gradient(0deg, rgba(0, 0, 0, .4), transparent 38%);
 }
 
 .hero-content {
@@ -109,13 +147,11 @@ img { max-width: 100%; }
   max-width: 950px;
   padding: 8vh 7vw 12vh;
 }
-
-.eyebrow, .section-label, .kicker {
+.eyebrow {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .16em;
 }
-
 .hero h1 {
   margin: 32px 0 25px;
   font-family: var(--display);
@@ -124,15 +160,90 @@ img { max-width: 100%; }
   line-height: .78;
   letter-spacing: -.045em;
 }
-.hero h1 span, h2 em { color: #9c9c9c; font-style: normal; }
+.hero h1 span { color: #9c9c9c; }
 .hero-copy {
   max-width: 490px;
+  margin-bottom: 28px;
   color: #d6d6d6;
   font-size: 14px;
   line-height: 1.7;
-  margin-bottom: 28px;
 }
 
+
+/* ---------------------------------------------------------
+   4. SHARED: SECTIONS, HEADINGS, BUTTONS
+   --------------------------------------------------------- */
+.section { padding: 60px 7vw; }
+
+/* Small row at the top of each section, e.g. "01 / ABOUT" */
+.section-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  color: #686868;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+/* Lighter label for the dark sections */
+.race-events .section-label,
+.social .section-label,
+.collaborations .section-label,
+.connect .section-label {
+  border-color: var(--line-dark);
+  color: #aaa;
+}
+
+/* Section titles. Text inside <em> is the gray second line. */
+h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(54px, 8vw, 105px);
+  font-weight: 700;
+  line-height: .86;
+  letter-spacing: -.035em;
+}
+h2 em { color: #9c9c9c; font-style: normal; }
+.social h2 em,
+.connect h2 em { color: #aaa; }
+
+/* Title on the left, short text on the right */
+.about-grid,
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 7vw;
+  padding: 58px 0 42px;
+}
+.about-grid > *,
+.section-heading > * { flex: 1; }
+.section-heading p {
+  max-width: 390px;
+  margin: 0;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Shared typography for descriptive copy across content sections.
+   Text color remains controlled by each section's own rules. */
+.about-copy,
+.section-heading p,
+.race-event-intro,
+.howto-heading p,
+.howto-footer p,
+.session-info p,
+.audience-note p,
+.collab-heading p,
+.connect-content p {
+  font-size: 14px;
+}
+
+/* Buttons */
 .button {
   display: inline-flex;
   align-items: center;
@@ -146,64 +257,34 @@ img { max-width: 100%; }
   transition: transform .2s ease, opacity .2s ease;
 }
 .button:hover { transform: translateY(-2px); }
-.button-light { background: var(--paper); color: var(--ink); }
 .button span { font-size: 16px; }
+.button-light { background: var(--paper); color: var(--ink); }
+.button-dark { background: var(--ink); color: var(--paper); }
+.button-dark:hover { opacity: .85; }
 
-.hero-bottom {
-  position: absolute;
-  right: 5vw;
-  bottom: 22px;
-  left: 5vw;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  color: #eee;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .13em;
-}
 
-.section { padding: 100px 7vw; }
-.section-label {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-  color: #686868;
-}
-
-.about-grid, .section-heading, .numbers-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 7vw;
-  padding: 58px 0 48px;
-}
-
-.about-grid > *, .section-heading > *, .numbers-heading > * { flex: 1; }
-
-.kicker { margin: 0 0 18px; color: #777; }
-h2 {
+/* ---------------------------------------------------------
+   5. 01 / ABOUT
+   --------------------------------------------------------- */
+.about-copy {
+  max-width: 510px;
   margin: 0;
-  font-family: var(--display);
-  font-size: clamp(54px, 8vw, 105px);
-  font-weight: 700;
-  line-height: .86;
-  letter-spacing: -.035em;
+  line-height: 1.7;
 }
-.about-copy { max-width: 510px; font-size: 15px; line-height: 1.7; }
-.about-copy p { margin: 0 0 16px; }
 
-.belief-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+/* Vision & mission cards */
+.belief-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
 .belief-grid article {
   min-height: 210px;
   padding: 28px;
   background: #111;
   color: #eee;
 }
-.belief-grid span, .collab-index {
+.belief-grid span {
   color: #999;
   font-size: 10px;
   font-weight: 700;
@@ -217,15 +298,12 @@ h2 {
   line-height: 1.08;
 }
 
+
+/* ---------------------------------------------------------
+   6. 02 / OUR JOURNEY
+   --------------------------------------------------------- */
 .journey { background: #dedede; }
-.section-heading { margin: 0; padding: 58px 0 42px; }
-.section-heading p, .numbers-heading p {
-  max-width: 390px;
-  margin: 0;
-  color: #555;
-  font-size: 14px;
-  line-height: 1.7;
-}
+
 .journey-gallery {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
@@ -239,7 +317,7 @@ h2 {
   overflow: hidden;
   background: #bbb;
 }
-.journey-gallery .gallery-feature { grid-row: span 2; }
+.journey-gallery .gallery-feature { grid-row: span 2; }   /* large photo */
 .journey-gallery img {
   display: block;
   width: 100%;
@@ -253,65 +331,348 @@ h2 {
   bottom: 13px;
   left: 13px;
   padding: 9px 11px;
-  background: rgba(247,247,247,.94);
+  background: rgba(247, 247, 247, .94);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: .12em;
 }
 
-.sessions { background: #e6e7df; }
+
+/* ---------------------------------------------------------
+   7. 03 / RACE EVENTS
+   --------------------------------------------------------- */
+.race-events {
+  background: #171717 url("images/race-events/race-events-bg.png") center / cover;
+  color: #f5f5f3;
+}
+
+/* Event list, grouped by year */
+.race-event-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, .8fr);
+  align-items: end;
+  gap: clamp(2rem, 7vw, 7.5rem);
+  margin-top: 2.2rem;
+}
+.race-event-list { border-top: 1px solid rgba(255, 255, 255, .72); }
+.race-year-group {
+  display: grid;
+  grid-template-columns: 95px minmax(0, 1fr);
+  gap: 1.1rem;
+  padding: .45rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .72);
+}
+.race-year {
+  margin: .8rem 0 0;
+  font-family: var(--display);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.race-year-items { display: flex; flex-direction: column; }
+.race-event-link {
+  width: 100%;
+  padding: .85rem .15rem;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .58);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(.65rem, 1.55vw, 1.35rem);
+  text-align: left;
+  cursor: pointer;
+  transition: padding-left .2s ease, opacity .2s ease;
+}
+.race-event-link:last-child { border-bottom: 0; }
+.race-event-link:hover,
+.race-event-link:focus-visible {
+  padding-left: .7rem;
+  opacity: .72;
+  outline: none;
+}
+.race-event-intro {
+  max-width: 440px;
+  margin: 0 0 .25rem;
+  line-height: 1.45;
+}
+
+/* Photo gallery pop-up: script.js adds .is-open to show it */
+.race-gallery-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 3vw;
+}
+.race-gallery-modal.is-open { display: flex; }
+.race-gallery-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .78);
+  backdrop-filter: blur(7px);
+}
+.race-gallery-dialog {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(210px, .8fr);
+  gap: 1.1rem;
+  width: min(100%, 1120px);
+  max-height: min(82vh, 760px);
+  padding: clamp(1rem, 2vw, 2rem);
+  background: #f7f7f5;
+  color: #171717;
+}
+.race-gallery-close {
+  position: absolute;
+  top: .35rem;
+  right: .65rem;
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  color: #777;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Gallery: large photo */
+.race-gallery-main {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  overflow: hidden;
+  background: #e3e3df;
+}
+.race-gallery-main img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: calc(82vh - 4rem);
+  object-fit: contain;
+}
+
+/* Gallery: title, date, and thumbnails */
+.race-gallery-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-width: 0;
+  padding: 2.8rem .2rem .2rem 0;
+}
+.race-gallery-side h3 {
+  margin: 0 0 .65rem;
+  font-size: clamp(1.1rem, 1.8vw, 1.55rem);
+  line-height: 1.15;
+}
+.race-gallery-side p { margin: 0; color: #858585; line-height: 1.4; }
+.race-gallery-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .45rem;
+}
+.race-gallery-thumb {
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 2px solid transparent;
+  background: #ddd;
+  overflow: hidden;
+  cursor: pointer;
+}
+.race-gallery-thumb[aria-pressed="true"] { border-color: #111; }   /* selected photo */
+.race-gallery-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ---------------------------------------------------------
+   8. 04 / HOW TO JOIN
+   --------------------------------------------------------- */
+.sessions { background: #E6E3DA; }
+
+.howto-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(240px, .65fr);
+  align-items: end;
+  gap: 2rem;
+  margin: 2rem 0 2.25rem;
+}
+.howto-heading p {
+  max-width: 390px;
+  margin: 0 0 .25rem;
+  line-height: 1.55;
+}
+
+/* Weekly run card */
 .session-card {
   display: grid;
-  grid-template-columns: 160px 1fr 60px;
+  grid-template-columns: 150px minmax(0, 1fr);
   align-items: center;
-  gap: 30px;
-  padding: 34px;
+  gap: 1.5rem;
+  padding: 1.5rem 1.75rem;
   border: 1px solid var(--line);
   background: var(--paper);
 }
 .session-date {
   display: flex;
   flex-direction: column;
-  padding-right: 20px;
+  padding-right: 1.3rem;
   border-right: 1px solid var(--line);
 }
 .date-big {
   font-family: var(--display);
   font-size: 58px;
   font-weight: 700;
-  letter-spacing: -.07em;
   line-height: 1;
+  letter-spacing: -.07em;
 }
-.date-small { margin-top: 8px; color: var(--muted); font-size: 9px; letter-spacing: .1em; }
-.tag {
-  display: inline-block;
-  padding: 7px 9px;
-  background: #d8dfbd;
+.date-small {
+  margin-top: 8px;
+  color: var(--muted);
   font-size: 9px;
-  font-weight: 700;
   letter-spacing: .1em;
 }
 .session-info h3 {
-  margin: 12px 0 8px;
+  margin: 0 0 .4rem;
   font-family: var(--display);
   font-size: 36px;
   letter-spacing: -.04em;
 }
-.session-info p { margin: 0; color: #686b65; font-size: 13px; line-height: 1.6; }
-.session-meta { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 20px; font-size: 10px; font-weight: 600; }
-.session-arrow { justify-self: center; font-size: 35px; transition: transform .2s ease; }
-.session-arrow:hover { transform: translate(3px, -3px); }
-.note { margin: 15px 0 0; color: #777; font-size: 10px; line-height: 1.6; }
-
-.social { background: #111; color: #f5f5f5; }
-.social .section-label, .connect .section-label {
-  border-color: var(--line-dark);
-  color: #999;
+.session-info p {
+  margin: 0;
+  color: #686b65;
+  font-size: 13px;
+  line-height: 1.6;
 }
-.numbers-heading { padding: 58px 0 40px; }
-.numbers-heading p { color: #b8b8b8; }
-.numbers-heading h2 em { color: #aaa; }
-.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+/* Instagram note + button */
+.howto-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 1.5rem 0 .5rem;
+}
+.howto-footer p { max-width: 570px; margin: 0; line-height: 1.5; }
+.howto-footer .button { flex: 0 0 auto; }
+
+
+/* First-time visitor welcome panel.
+   The photo and host details should be updated to match the person
+   assigned to welcome newcomers at each Tuesday Night Run. */
+.first-run-welcome {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .42);
+}
+
+.welcome-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #d2d2ce;
+}
+
+.welcome-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.welcome-copy {
+  max-width: 620px;
+}
+
+.welcome-eyebrow,
+.welcome-note {
+  display: block;
+  color: #777;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.welcome-copy h3 {
+  margin: .55rem 0 .6rem;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: .95;
+}
+
+.welcome-copy p {
+  max-width: 540px;
+  margin: 0 0 1rem;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.welcome-note {
+  color: #555;
+}
+
+/* Three small steps make the first visit feel predictable. */
+.first-run-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.first-run-step {
+  min-width: 0;
+}
+
+.step-number {
+  display: block;
+  margin-bottom: .75rem;
+  color: #888;
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.first-run-step h4 {
+  margin: 0 0 .45rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.first-run-step p {
+  max-width: 290px;
+  margin: 0;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   9. 05 / SOCIAL REACH
+   --------------------------------------------------------- */
+.social { background: #111; color: #f5f5f5; }
+.social .section-heading p { color: #b8b8b8; }
+
+/* Number cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
 .stat { min-height: 130px; padding: 25px; background: #1b1b1b; }
 .stat strong {
   display: block;
@@ -321,6 +682,8 @@ h2 {
   line-height: 1;
 }
 .stat span { display: block; margin-top: 25px; color: #999; font-size: 10px; }
+
+/* Audience row under the cards */
 .audience-note {
   display: grid;
   grid-template-columns: 1fr 2fr 2fr;
@@ -330,93 +693,86 @@ h2 {
   padding-top: 22px;
   border-top: 1px solid var(--line-dark);
 }
-.audience-note span { color: #aaa; font-size: 10px; font-weight: 700; letter-spacing: .15em; }
-.audience-note p { margin: 0; font-size: 13px; line-height: 1.6; }
-.audience-note small, .note-dark { color: #888; }
-.note-dark { margin-top: 22px; }
-
-.collaborations {
-  background: #1b1b1b;
-  color: #f4f4f4;
-}
-.collaborations .section-label {
-  border-color: var(--line-dark);
-  color: #999;
-}
-.collab-main-heading {
-  margin: 26px 0 24px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--line-dark);
-  color: #f4f4f4;
-  font-size: clamp(58px, 8.2vw, 108px);
-  line-height: .82;
-  letter-spacing: -.05em;
-}
-.collab-main-heading em,
-.collab-item h3 em {
-  color: #f9faf5;
-  font-style: normal;
-}
-.collab-list {
-  display: grid;
-  gap: 18px;
-}
-.collab-item h3 {
-  margin: 0 0 10px;
-  font-family: var(--font);
-  font-size: clamp(14px, 1.35vw, 17px);
+.audience-note span {
+  color: #aaa;
+  font-size: 10px;
   font-weight: 700;
-  line-height: 1.4;
+  letter-spacing: .15em;
 }
-.collab-banner {
-  position: relative;
-  height: clamp(150px, 14vw, 190px);
-  margin: 0;
+.audience-note p { margin: 0; font-size: 13px; line-height: 1.6; }
+.audience-note small { color: #888; }
+
+
+/* ---------------------------------------------------------
+   10. 06 / PAST COLLABORATIONS
+   --------------------------------------------------------- */
+.collaborations { background: #1b1b1b; color: #f5f5f3; }
+
+.collab-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, .7fr);
+  align-items: end;
+  gap: clamp(2rem, 7vw, 7rem);
+  margin: 2.4rem 0 3rem;
+}
+.collab-heading h2 em { color: #fff; }
+.collab-heading p {
+  max-width: 440px;
+  margin: 0 0 .3rem;
+  color: rgba(255, 255, 255, .82);
+  line-height: 1.35;
+}
+
+/* Square brand tiles */
+.collab-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .5rem;
+}
+.collab-tile {
+  display: block;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  border-radius: 7px;
-  background: #303030;
+  background: #333;
 }
-.collab-banner::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: linear-gradient(0deg, rgba(0,0,0,.72), transparent 55%);
-  pointer-events: none;
-}
-.collab-banner img {
+.collab-tile img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .6s ease;
+  transition: transform .45s ease, filter .35s ease;
 }
-.collab-banner:hover img { transform: scale(1.025); }
-.collab-banner figcaption {
-  position: absolute;
-  z-index: 1;
-  bottom: 13px;
-  left: 14px;
-  max-width: 390px;
-  color: #fff;
-  font-size: 9px;
-  line-height: 1.45;
+.collab-tile:hover img,
+.collab-tile:focus-visible img {
+  transform: scale(1.045);
+  filter: brightness(1.06);
 }
+.collab-tile:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 
+
+/* ---------------------------------------------------------
+   11. 07 / CONNECT & FOOTER
+   --------------------------------------------------------- */
 .connect {
   position: relative;
   overflow: hidden;
   background: #111;
   color: #f4f4f4;
 }
-.connect-content { position: relative; z-index: 1; max-width: 800px; padding: 65px 0; }
-.connect h2 em { color: #aaa; }
-.connect-content > p:not(.kicker) {
+.connect-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  padding: 65px 0;
+}
+.connect-content p {
   max-width: 440px;
   margin: 30px 0;
   color: #bbb;
-  font-size: 15px;
   line-height: 1.7;
 }
+
+/* Faint logo in the bottom-right corner */
 .connect-mark {
   position: absolute;
   right: 7vw;
@@ -425,13 +781,13 @@ h2 {
   opacity: .22;
   pointer-events: none;
 }
-.connect-mark img { display: block; width: 100%; height: auto; object-fit: contain; }
+.connect-mark img { display: block; width: 100%; height: auto; }
 
-.footer { padding: 35px 7vw 20px; background: #080808; color: #eee; }
+.footer { padding: 35px 7vw 20px; background: #080808; }
 .footer-bottom {
   display: flex;
-  justify-content: space-between;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 14px;
   padding-top: 15px;
   border-top: 1px solid var(--line-dark);
@@ -441,30 +797,40 @@ h2 {
 }
 .footer-bottom a { color: #ddd; }
 
+
+/* =========================================================
+   12. RESPONSIVE
+   Ordered from large to small. Smaller screens also get
+   the rules of the larger ones above them.
+   ========================================================= */
+
+/* ----- Small laptops: 1100px and below ----- */
 @media (max-width: 1100px) {
   .desktop-nav { gap: 12px; font-size: 11px; }
   .nav-cta { display: none; }
 }
 
+/* ----- Tablets: 850px and below ----- */
 @media (max-width: 850px) {
   html { scroll-padding-top: 76px; }
+
+  /* Header: swap the desktop menu for the mobile one */
   .site-header { min-height: 70px; padding: 0 6vw; }
   .desktop-nav { display: none; }
   .menu-toggle {
     display: block;
-    border: 0;
     padding: 8px;
+    border: 0;
     background: transparent;
     color: var(--ink);
     font-size: 24px;
     cursor: pointer;
   }
   .mobile-nav {
-    position: fixed;
-    top: 70px;
+    position: absolute;
+    top: 100%;   /* always right below the header */
     right: 0;
     left: 0;
-    z-index: 49;
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -475,118 +841,115 @@ h2 {
     font-weight: 600;
   }
   .mobile-nav[hidden] { display: none; }
+
+  /* Hero */
   .hero { min-height: 680px; }
   .hero-content { padding: 10vh 6vw 14vh; }
   .hero h1 { font-size: clamp(72px, 17vw, 125px); }
-  .hero-bottom { right: 6vw; left: 6vw; font-size: 8px; }
+
+  /* Shared */
   .section { padding: 75px 6vw; }
-  .about-grid, .section-heading, .numbers-heading {
+  h2 { font-size: clamp(52px, 13vw, 88px); }
+  .about-grid,
+  .section-heading {
     display: grid;
     grid-template-columns: 1fr;
     gap: 28px;
     padding: 45px 0 35px;
   }
-  h2 { font-size: clamp(52px, 13vw, 88px); }
+
+  /* How to Join: give the host panel more room on tablet */
+  .first-run-welcome {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+
+  /* Sections */
+  .journey-gallery { grid-template-rows: 240px 190px; }
+  .date-big { font-size: 48px; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .audience-note { grid-template-columns: 1fr; gap: 12px; }
-  .journey-gallery { grid-template-rows: 240px 190px; }
-  .session-card { grid-template-columns: 120px 1fr 35px; gap: 20px; padding: 24px; }
-  .date-big { font-size: 48px; }
-  .collab-main-heading { font-size: clamp(54px, 12vw, 86px); }
-  .collab-banner { height: 175px; }
   .connect-content { padding: 55px 0; }
 }
 
+/* ----- Large phones: 760px and below ----- */
+@media (max-width: 760px) {
+  /* Race events */
+  .race-event-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .race-year-group { grid-template-columns: 68px minmax(0, 1fr); gap: .7rem; }
+
+  /* Photo gallery */
+  .race-gallery-dialog {
+    grid-template-columns: 1fr;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .race-gallery-main { min-height: 220px; }
+  .race-gallery-main img { max-height: 48vh; }
+  .race-gallery-side { padding: .3rem 0 0; }
+  .race-gallery-thumbnails { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+  /* How to join */
+  .howto-heading { grid-template-columns: 1fr; gap: 1rem; margin: 1.5rem 0; }
+  .first-run-welcome {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: .9rem;
+    padding: .85rem;
+  }
+  .welcome-copy h3 { font-size: 1.8rem; }
+  .welcome-copy p { font-size: 12px; line-height: 1.5; }
+  .welcome-eyebrow,
+  .welcome-note { font-size: 8px; }
+  .first-run-steps { grid-template-columns: 1fr; gap: 1rem; }
+  .first-run-step {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    column-gap: .65rem;
+  }
+  .step-number {
+    grid-row: span 2;
+    margin: 0;
+    font-size: 1.6rem;
+  }
+  .first-run-step h4 { margin-bottom: .25rem; }
+  .first-run-step p { max-width: none; }
+  .session-card { grid-template-columns: 1fr; gap: 1rem; padding: 1.2rem; }
+  .session-date {
+    padding: 0 0 .7rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .howto-footer { flex-direction: column; align-items: flex-start; gap: .8rem; }
+
+  /* Collaborations */
+  .collab-heading { grid-template-columns: 1fr; gap: 1.2rem; margin: 1.8rem 0 2rem; }
+  .collab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ----- Phones: 560px and below ----- */
 @media (max-width: 560px) {
+  /* Header & hero */
   .announcement { font-size: 8px; }
   .brand-logo { width: 88px; }
   .partner-logo { width: 40px; }
   .hero { min-height: 650px; }
   .hero h1 { font-size: clamp(65px, 17vw, 92px); }
   .hero-copy { max-width: 360px; font-size: 13px; }
-  .hero-bottom { align-items: flex-end; font-size: 7px; }
+
+  /* Sections */
   .section-label { font-size: 8px; }
   .belief-grid { grid-template-columns: 1fr; }
   .journey-gallery { grid-template-columns: 1fr; grid-template-rows: 240px 220px 220px; }
   .journey-gallery .gallery-feature { grid-row: auto; }
-  .session-card { grid-template-columns: 1fr 32px; gap: 18px; padding: 22px; }
-  .session-date { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 14px; }
   .date-big { font-size: 42px; }
-  .session-arrow { grid-column: 2; grid-row: 2; }
-  .session-info { grid-column: 1; grid-row: 2; }
   .session-info h3 { font-size: 30px; }
-  .session-meta { flex-direction: column; gap: 9px; }
   .stats-grid { gap: 9px; }
   .stat { min-height: 112px; padding: 17px; }
   .stat strong { font-size: 37px; }
   .stat span { margin-top: 18px; line-height: 1.4; }
-  .collab-main-heading { font-size: clamp(48px, 12vw, 68px); }
-  .collab-item h3 { font-size: 13px; }
-  .collab-banner { height: 155px; }
-  .collab-banner figcaption { max-width: 85%; font-size: 8px; }
-  .footer-bottom { font-size: 8px; }
+  .collab-grid { gap: .35rem; }
+
+  /* Connect & footer */
   .connect-mark { right: 4vw; bottom: 15px; width: 125px; }
-}
-
-
-/* FIRST RUN / HOW TO JOIN */
-.join {
-  background: #dcddd9;
-  color: var(--ink);
-}
-.join .section-label {
-  border-color: rgba(17, 19, 17, .28);
-  color: #41472c;
-}
-.join h2 {
-  margin: 52px 0 54px;
-  max-width: 950px;
-  color: var(--ink);
-  font-size: clamp(58px, 8.5vw, 108px);
-  line-height: .86;
-  letter-spacing: -.045em;
-}
-.join-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  margin-bottom: 42px;
-}
-.join-step {
-  min-height: 120px;
-  padding-top: 17px;
-  border-top: 1px solid rgba(17, 19, 17, .35);
-}
-.join-step > span {
-  font-family: var(--display);
-  font-size: 12px;
-  font-weight: 700;
-}
-.join-step h3 {
-  margin: 17px 0 9px;
-  font-family: var(--font);
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -.03em;
-}
-.join-step p {
-  max-width: 310px;
-  margin: 0;
-  font-size: 11px;
-  line-height: 1.65;
-}
-.button-dark {
-  background: var(--ink);
-  color: var(--paper);
-}
-.button-dark:hover { opacity: .85; }
-
-@media (max-width: 850px) {
-  .join h2 { margin: 45px 0 42px; font-size: clamp(52px, 13vw, 88px); }
-  .join-steps { gap: 20px; }
-}
-@media (max-width: 560px) {
-  .join h2 { font-size: clamp(48px, 13vw, 72px); }
-  .join-steps { grid-template-columns: 1fr; gap: 22px; }
-  .join-step { min-height: auto; padding-bottom: 4px; }
+  .footer-bottom { font-size: 8px; }
 }

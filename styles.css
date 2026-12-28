@@ -493,7 +493,7 @@ h2 em { color: #9c9c9c; font-style: normal; }
 /* ---------------------------------------------------------
    8. 04 / HOW TO JOIN
    --------------------------------------------------------- */
-.sessions { background: #E6E3DA; }
+.sessions { background: #f6f8f8; }
 
 .howto-heading {
   display: grid;
@@ -511,44 +511,164 @@ h2 em { color: #9c9c9c; font-style: normal; }
 /* Weekly run card */
 .session-card {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 82px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
   align-items: center;
-  gap: 1.5rem;
-  padding: 1.5rem 1.75rem;
+  gap: 0 16px;
+  min-width: 0;
+  margin-bottom: 18px;
+  padding: 12px;
   border: 1px solid var(--line);
-  background: var(--paper);
+  border-radius: 8px;
+  background: #f1f0eb;
 }
+
 .session-date {
+  grid-column: 1;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
-  padding-right: 1.3rem;
-  border-right: 1px solid var(--line);
+  align-items: center;
+  justify-content: center;
+  width: 82px;
+  min-height: 82px;
+  padding: 9px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--white);
 }
+
 .date-big {
   font-family: var(--display);
-  font-size: 58px;
+  font-size: 44px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -.07em;
-}
-.date-small {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: .1em;
-}
-.session-info h3 {
-  margin: 0 0 .4rem;
-  font-family: var(--display);
-  font-size: 36px;
   letter-spacing: -.04em;
 }
-.session-info p {
-  margin: 0;
-  color: #686b65;
-  font-size: 13px;
-  line-height: 1.6;
+
+.date-small {
+  margin-top: 7px;
+  color: #c4c4c4;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
+
+.session-main {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.session-eyebrow {
+  display: block;
+  margin-bottom: 3px;
+  color: #88877f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.session-main h3 {
+  margin: 0 0 3px;
+  font-family: var(--font);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.session-main p {
+  margin: 0;
+  color: #77766f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.session-status {
+  grid-column: 3;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border: 1px solid #4d9a70;
+  border-radius: 999px;
+  color: #38845b;
+  white-space: nowrap;
+}
+
+.status-dot { display: none; }
+
+.session-status span:last-child {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.session-location {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-top: 10px;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.location-icon {
+  display: flex;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: #e8e7e1;
+  color: #333;
+  font-size: 14px;
+}
+
+.location-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.location-label {
+  color: #88877f;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.location-name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.location-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 2px 6px 10px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  transition: opacity .2s ease;
+}
+
+.location-link:hover { opacity: .6; }
 
 /* Instagram note + button */
 .howto-footer {
@@ -913,17 +1033,46 @@ h2 em { color: #9c9c9c; font-style: normal; }
   }
   .first-run-step h4 { margin-bottom: .25rem; }
   .first-run-step p { max-width: none; }
-  .session-card { grid-template-columns: 1fr; gap: 1rem; padding: 1.2rem; }
-  .session-date {
-    padding: 0 0 .7rem;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
   .howto-footer { flex-direction: column; align-items: flex-start; gap: .8rem; }
 
   /* Collaborations */
   .collab-heading { grid-template-columns: 1fr; gap: 1.2rem; margin: 1.8rem 0 2rem; }
   .collab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Compact weekly-run card on smaller screens */
+@media (max-width: 600px) {
+  .session-card {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 0 10px;
+    padding: 9px;
+  }
+  .session-date {
+    width: 58px;
+    min-height: 62px;
+  }
+  .date-big { font-size: 34px; }
+  .session-main { padding-right: 2px; }
+  .session-eyebrow { font-size: 9px; }
+  .session-main h3 { font-size: 21px; }
+  .session-main p { font-size: 12px; }
+  .session-status {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    margin-top: 7px;
+  }
+  .session-status span:last-child { font-size: 9px; }
+  .session-location {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 9px;
+    padding-top: 9px;
+  }
+  .location-name { font-size: 13px; }
+  .location-link { margin-left: 36px; padding: 4px 0; }
 }
 
 /* ----- Phones: 560px and below ----- */
@@ -941,8 +1090,6 @@ h2 em { color: #9c9c9c; font-style: normal; }
   .belief-grid { grid-template-columns: 1fr; }
   .journey-gallery { grid-template-columns: 1fr; grid-template-rows: 240px 220px 220px; }
   .journey-gallery .gallery-feature { grid-row: auto; }
-  .date-big { font-size: 42px; }
-  .session-info h3 { font-size: 30px; }
   .stats-grid { gap: 9px; }
   .stat { min-height: 112px; padding: 17px; }
   .stat strong { font-size: 37px; }

@@ -917,6 +917,29 @@ h2 em { color: #9c9c9c; font-style: normal; }
 }
 .footer-bottom a { color: #ddd; }
 
+/* =====================================================
+   CONNECT — SOCIAL MEDIA LINKS
+   ===================================================== */
+
+/* Instagram and Strava button layout */
+.connect-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Secondary Strava button */
+.button-outline {
+  border: 1px solid rgba(255, 255, 255, .65);
+  background: transparent;
+  color: var(--white);
+}
+
+.button-outline:hover {
+  background: var(--white);
+  color: var(--ink);
+}
 
 /* =========================================================
    12. RESPONSIVE
